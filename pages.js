@@ -19,7 +19,7 @@ function shell(){
   $('#burger').onclick=()=>$('#mnav').classList.add('open');$('#mclose').onclick=()=>$('#mnav').classList.remove('open');
   $('#mnav').onclick=e=>{if(e.target.tagName==='A')$('#mnav').classList.remove('open')};
   $('#ftr').innerHTML=`<footer><div class="wrap"><div class="fgrid">
-   <div><img src="img/x/logo.png" alt="ABODE" style="height:34px"><p style="margin-top:12px;max-width:26em">Design-led furniture on rent. Delivered and set up in 72 hours, swapped when you move.</p>
+   <div><span class="wordmark" role="img" aria-label="ABODE">ABODE</span><p style="margin-top:12px;max-width:26em">Design-led furniture on rent. Delivered and set up in 72 hours, swapped when you move.</p>
     <form class="news" id="news"><input type="email" placeholder="Email for new drops" aria-label="Email address" required><button class="btn sm dark">Join</button></form><p class="tiny" id="newsmsg" role="status" style="min-height:20px"></p></div>
    <div><h4>Shop</h4><a href="#c-living">Living room</a><a href="#c-bedroom">Bedroom</a><a href="#c-decor">Decor</a><a href="#bundles">Bundles</a><a href="#build">Build a room</a></div>
    <div><h4>ABODE</h4><a href="#about">Our story</a><a href="#how">How it works</a><a href="#inspo">Inspo &amp; tips</a><a href="#quiz">Vibe quiz</a><a href="#ea1">Behind the build (EA1)</a></div>
