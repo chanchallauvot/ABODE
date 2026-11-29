@@ -3,7 +3,7 @@ function shell(){
   $('#hdr').innerHTML=`<a class="skip" href="#view">Skip to content</a><div class="ann">Free delivery &amp; setup on orders over <b>₹800/mo</b> · Set up in 72 hours · Free style swap every 6 months</div>
   <header class="top"><div class="wrap nav">
    <button class="iconbtn burger" id="burger" aria-label="Open menu">${IC.menu}</button>
-   <a class="logo" href="#home" aria-label="ABODE home"><img src="img/x/logo.png" alt="ABODE"></a>
+   <a class="logo wordmark" href="#home" aria-label="ABODE home">ABODE</a>
    <nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#shop" data-nav="shop">Shop</a><a href="#bundles" data-nav="bundles">Bundles</a><a href="#build" data-nav="build">Build a room</a><a href="#inspo" data-nav="inspo">Inspo</a><a href="#how" data-nav="how">How it works</a><a href="#about" data-nav="about">About</a></nav>
    <div class="navr"><button class="iconbtn" id="sopen" aria-label="Search">${IC.search}</button><a class="iconbtn" href="#account" aria-label="My account">${IC.user}</a><button class="iconbtn" id="cartbtn" aria-label="Cart" data-opencart>${IC.cart}<span class="count" id="cc">0</span></button></div>
   </div></header>
@@ -32,7 +32,7 @@ function shell(){
 function splash(){let seen=false;try{seen=sessionStorage.getItem('abode_splash')}catch(e){}
  if(seen||(location.hash&&location.hash!=='#home'))return;
  const s=document.createElement('div');s.className='splash';s.setAttribute('role','presentation');
- s.innerHTML=`<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>${[[213,'f1'],[118,'f2'],[87,'f3'],[152,'f4']].map(([id,c])=>`<img class="fly ${c}" src="${W(id)}" alt="">`).join('')}<div class="in"><img class="slogo" src="img/x/logo.png" alt="ABODE"><p>Furniture on rent, with personality.</p></div><button type="button">Skip intro</button>`;
+ s.innerHTML=`${[[213,'f1'],[118,'f2'],[87,'f3'],[152,'f4']].map(([id,c])=>`<img class="fly ${c}" src="${W(id)}" alt="">`).join('')}<div class="in"><img class="slogo" src="img/x/logo.png" alt="ABODE"><p>Furniture on rent, with personality.</p></div><button type="button">Skip intro</button>`;
  document.body.appendChild(s);document.body.style.overflow='hidden';
  const go=()=>{if(s.classList.contains('out'))return;s.classList.add('out');document.body.style.overflow='';try{sessionStorage.setItem('abode_splash','1')}catch(e){}setTimeout(()=>s.remove(),900)};
  s.onclick=go;window.addEventListener('wheel',go,{once:true,passive:true});window.addEventListener('keydown',go,{once:true});window.addEventListener('touchmove',go,{once:true,passive:true});setTimeout(go,3000)}
@@ -57,6 +57,7 @@ function vHome(){
     <a class="wlab" id="wlab" href="#shop"><b id="wn"></b><span id="wp"></span></a>
    </div>
   </div></section>
+  <section class="reel-wrap"><div class="wrap"><div class="reel rv" id="reel" aria-label="Real rooms with ABODE furniture">${['r139','r141','r140','r196','r138','r272','r275','r270'].map((r,i)=>`<img class="${i?'':'on'}" src="img/x/${r}.webp" alt="" loading="${i<2?'eager':'lazy'}">`).join('')}<div class="reelcap"><b>Real rooms. Rented, not bought.</b><a href="#inspo">Shop these looks →</a></div><div class="reeldots" id="reeldots"></div></div></div></section>
   <div class="marquee" aria-hidden="true"><div class="mq">${Array(2).fill(['Free delivery over ₹800/mo','Set up in 72 hours','Deposit back in 7 days','Free style swap every 6 months','Bundles save 15%','Cash on delivery','No-cost cancellation in 48 hrs']).flat().map(t=>`<span>${t}</span><i>✦</i>`).join('')}</div></div>
   <section class="band soft"><div class="wrap">
    <div class="sh"><div><h2 class="rv">Whole rooms. One click.</h2><p class="lede rv">Three vibes, styled by us. Every bundle saves 15% a month.</p></div><a class="link rv" href="#bundles">All 9 bundles →</a></div>
@@ -75,15 +76,9 @@ function vHome(){
    <div class="sh"><h2 class="rv">Shop by category</h2><a class="link rv" href="#shop">Shop everything →</a></div>
    <div class="cats">${catTiles.map(([c,l,id])=>`<a class="cat rv" href="#shop" data-gocat="${c}"><img src="${W(id)}" alt=""><b>${l}</b></a>`).join('')}</div>
   </div></section>
-  <section class="band soft"><div class="wrap">
-   <div class="center" style="margin-bottom:40px"><h2 class="rv">Why ABODE</h2></div>
-   <div class="claims">
-    <div class="claim rv"><span class="ic">${IC.spark}</span><h3>Furniture with personality</h3><p>188 pieces in three vibes. Shop by style, not just by sofa size.</p><div class="tp"><b>Abode Fresh Promise:</b> deep-cleaned and 32-point checked, or replaced in 48 hours.</div></div>
-    <div class="claim rv"><span class="ic">${IC.swap}</span><h3>Swap your style, not your flat</h3><p>A free style swap every 6 months and a free move within your city every year.</p><div class="tp"><b>In writing:</b> clause 7 of your rental agreement.</div></div>
-    <div class="claim rv"><span class="ic">${IC.shield}</span><h3>No surprises at checkout</h3><p>Rent, deposit and delivery shown on every product. Decor needs no deposit.</p><div class="tp"><b>Deposit back in 7 days</b>, or we add ₹100 a day.</div></div>
-   </div>
-   <h3 class="howh rv">How it works</h3>
-   <div class="feats steps">${[['spark','Pick your vibe','Shop by room or style, or take the 30-second quiz.'],['cal','Choose a plan','3, 6 or 12 months. Longer plans cost less.'],['truck','We set it up','Delivered and assembled in 72 hours.'],['swap','Swap or return','Moving or bored? We swap it or pick it up.']].map(([i,h,t])=>`<div class="feat rv"><div class="ic">${IC[i]}</div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+  <section class="band"><div class="wrap">
+   <div class="center" style="margin-bottom:36px"><h2 class="rv">How ABODE works</h2><p class="muted rv">Four steps. Tap a card for the fine print.</p></div>
+   <div class="flips">${[['spark','Pick your vibe','188 pieces, three vibes.','Shop by room or style, or take the 30-second quiz. Every piece is deep-cleaned and 32-point checked, or replaced in 48 hours.'],['cal','Choose a plan','3, 6 or 12 months.','Longer plans cost less. Rent, deposit and delivery are shown upfront, and decor needs no deposit.'],['truck','We set it up','Delivered in 72 hours.','Our team assembles everything and takes the boxes away. Free delivery on orders over ₹800/mo.'],['swap','Swap or return','Free swap every 6 months.','Plus a free move within your city every year (clause 7). Deposit back in 7 days, or we add ₹100 a day.']].map(([i,h,f,b],k)=>`<button type="button" class="flip rv" aria-label="${h}: flip for details"><span class="fi fr"><span class="ic">${IC[i]}</span><span class="fn">0${k+1}</span><b>${h}</b><span class="fs">${f}</span><span class="fh">Flip to know more ↻</span></span><span class="fi bk"><b>${h}</b><span class="fs">${b}</span><span class="fh">Flip back ↺</span></span></button>`).join('')}</div>
   </div></section>
   <section class="band soft"><div class="wrap">
    <div class="calc rv"><div><span class="eyebrow">Rent vs buy</span><h2>Do the maths.</h2><p class="muted">How long will you stay in this city? We compare renting a full bedroom with buying it new.</p>
@@ -92,12 +87,13 @@ function vHome(){
   </div></section>
   <section class="band"><div class="wrap">
    <div class="sh"><h2 class="rv">Renters say</h2><div class="carbtns"><button data-scroll="-1" aria-label="Previous reviews">‹</button><button data-scroll="1" aria-label="Next reviews">›</button></div></div>
-   <div class="rstrip" id="rstrip">${P.filter(p=>p.badge==='Bestseller').slice(0,10).map(p=>{const r=reviews(p)[0];return `<div class="rcard"><span class="stars">${'★'.repeat(r.s)}</span><p>"${esc(r.t)}"</p><div class="who"><span class="av" style="background:${AVC[p.id%6]}">${r.n[0]}</span><span><b>${r.n}</b> · ${r.c}<br><a class="muted" href="#p-${p.id}">${esc(p.name)}</a></span></div></div>`}).join('')}</div>
+   <div class="rstrip" id="rstrip">${[213,152,87,147,99,233,129,190,262,118].map(i=>BY[i]).filter(Boolean).map(p=>{const r=reviews(p)[0];return `<div class="rcard"><a class="rph" href="#p-${p.id}"><img src="${Bg(p.id)}" alt="${esc(p.name)} at a renter's home" loading="lazy"><span class="rtag">${esc(p.name)}</span></a><span class="stars">${'★'.repeat(r.s)}</span><p>"${esc(r.t)}"</p><div class="who"><span class="av" style="background:${AVC[p.id%6]}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2" fill="#fff"/><path d="M4 21c1.2-4.2 4.4-6.2 8-6.2s6.8 2 8 6.2" fill="#fff"/></svg></span><span><b>${r.n}</b> · ${r.c}<br><a class="muted" href="#p-${p.id}">${esc(p.name)}</a></span></div></div>`}).join('')}</div>
    <p class="concept">Concept reviews for this student prototype.</p>
   </div></section>
   <section class="band redband"><div class="wrap center"><h2 class="rv">Not sure what your vibe is?</h2><p class="lede rv" style="color:#f4d7d6">Four quick questions. One room picked for you.</p><a class="btn light rv" href="#quiz">Take the vibe quiz</a></div></section>`;
 }
-let WT=null;
+let WT=null,RT2=null;
+function reel(){const R0=$('#reel');if(!R0)return;const ims=$$('#reel img');let k=0;$('#reeldots').innerHTML=ims.map((_,i)=>`<button aria-label="Photo ${i+1}" class="${i?'':'on'}"></button>`).join('');const dots=$$('#reeldots button');const go=i=>{ims[k].classList.remove('on');dots[k].classList.remove('on');k=(i+ims.length)%ims.length;ims[k].classList.add('on');dots[k].classList.add('on')};dots.forEach((d,i)=>d.onclick=()=>go(i));clearInterval(RT2);RT2=setInterval(()=>{if(!document.body.contains(R0)){clearInterval(RT2);return}go(k+1)},4000)}
 function wheel(){const W0=$('#wheel');if(!W0)return;const ids=[213,147,109,87,99,132,233,42].filter(i=>BY[i]);let k=0,paused=false;
   $('#orbit').innerHTML=ids.map((id,i)=>`<button class="ob" style="--a:${i*360/ids.length}deg" data-k="${i}" aria-label="${esc(BY[id].name)}"><img src="${W(id)}" alt=""></button>`).join('');
   const show=i=>{k=(i+ids.length)%ids.length;const p=BY[ids[k]];const im=$('#wimg');im.classList.remove('in');void im.offsetWidth;im.src=W(p.id);im.alt=p.name;im.classList.add('in');
@@ -107,7 +103,7 @@ function wheel(){const W0=$('#wheel');if(!W0)return;const ids=[213,147,109,87,99
   W0.onmouseenter=()=>paused=true;W0.onmouseleave=()=>paused=false;
   show(0);clearInterval(WT);WT=setInterval(()=>{if(!document.body.contains(W0)){clearInterval(WT);return}if(!paused)show(k+1)},2200)}
 function homeAfter(){
-  wheel();
+  wheel();reel();
   const set=v=>{const ids={minimal:[210,222,113,93,24],cutesy:[212,227,115,96,32],quirky:[220,233,121,102,41]}[v];
     $('#vroom').className='vroom vibe-'+v+' rv in';
     $('#vroom').innerHTML=look(ids,5,'row',true)};

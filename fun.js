@@ -51,3 +51,5 @@ function cursorInit(){
   addEventListener('mousedown',()=>r.classList.add('down'));addEventListener('mouseup',()=>r.classList.remove('down'));
   document.addEventListener('mouseleave',()=>{d.style.opacity=r.style.opacity=0});document.addEventListener('mouseenter',()=>{d.style.opacity=r.style.opacity=1});
   (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})()}
+/* flip cards: tap/click or Enter to flip */
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.flip');if(f){f.classList.toggle('flipped');f.setAttribute('aria-pressed',f.classList.contains('flipped'))}});

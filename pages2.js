@@ -1,19 +1,13 @@
 /* ABODE pages 2: login, account, builder, quiz, inspo, how, about, help, 404 */
 const TIPS=[
- {h:'Hang mirrors opposite windows',t:'A mirror facing a window bounces daylight around and makes a small rented room feel almost twice as big. Floor mirrors need zero drilling, so your deposit stays safe.'},
- {h:'Follow the 60-30-10 colour rule',t:'60% of the room in one main colour (walls, big pieces), 30% in a second (sofa, bedding), 10% in a bold accent (cushions, a lamp, a rug). Instant pulled-together look.'},
- {h:'Layer three kinds of light',t:'One overhead light is a mood killer. Add a floor lamp for ambient glow, a table lamp for tasks, and something tiny and warm for evenings. Bonus: warm 2700K bulbs.'},
- {h:'Size your rug up, not down',t:'A rug should be big enough for at least the front legs of your sofa and chairs to sit on it. Too-small rugs make rooms look smaller and furniture look like it is floating.'},
- {h:'Leave 45 cm in front of the sofa',t:'Keep about 45 cm (an arm\'s reach) between your sofa and coffee table, and 75–90 cm for walkways. Your shins will thank you.'},
- {h:'Style in odd numbers',t:'Groups of three or five look more natural than pairs. Try a tall vase, a medium candle and a small object on a shelf, at different heights.'},
- {h:'Hang art at eye level',t:'The centre of a frame should sit roughly 145 cm from the floor. Renting? Use removable adhesive strips or simply lean art on a shelf or dresser.'},
- {h:'Pick one statement piece per room',t:'Let one bold piece (a banana sofa, a checkerboard bed) be the star and keep everything around it calmer. Too many stars and nobody shines.'},
- {h:'Hide the boring with plants',t:'A tall plant in an ugly corner, trailing pothos on a shelf, or a mushroom planter on your desk adds life fast. Pothos and snake plants forgive forgetful waterers.'},
- {h:'Go curvy in small spaces',t:'Round coffee tables, curved sofas and blob mirrors soften tight rooms and are easier to walk around than sharp corners.'},
- {h:'Make the bed a headboard moment',t:'A great headboard does the heavy lifting in a bedroom, so you can keep walls blank (and deposit-friendly).'},
- {h:'Zone a studio with rugs and lamps',t:'In a one-room flat, a rug marks the living zone, a lamp marks the reading nook, and a swing or bean bag becomes a chill corner. No walls required.'},
+ {h:'Make a small room feel bigger',t:'Put a mirror opposite the window: it bounces daylight and doubles the room.'},
+ {h:'The colour rule designers swear by',t:'60% main colour, 30% second colour, 10% bold accent.'},
+ {h:'One ceiling light is a mood killer',t:'Layer a floor lamp, a table lamp and one small warm light.'},
+ {h:'Your rug is probably too small',t:'Big enough that the front legs of your sofa sit on it.'},
+ {h:'Let one piece be the star',t:'One bold piece per room, keep everything around it calm.'},
+ {h:'No walls in your studio? No problem',t:'Use a rug for the living zone and a lamp for the reading nook.'},
 ];
-function tipCard(t,i){return `<div class="tip rv"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p></div>`}
+function tipCard(t,i){return `<button type="button" class="flip tipflip rv" aria-label="${esc(t.h)}: flip for the tip"><span class="fi fr"><span class="fn">${String(i+1).padStart(2,'0')}</span><b>${esc(t.h)}</b><span class="fh">Flip to know more ↻</span></span><span class="fi bk"><span class="fn">Tip ${i+1}</span><b class="fs2">${esc(t.t)}</b><span class="fh">Flip back ↺</span></span></button>`}
 /* ---------------- LOGIN ---------------- */
 function vLogin(){if(S.user){location.hash='account';return ''}
  return `<div class="wrap band"><div class="auth"><div class="art" aria-hidden="true"><div class="doodle spin" style="left:8%;top:8%">${DOOD.star('#f6d55c',60)}</div><div class="doodle wiggle" style="right:10%;bottom:10%">${DOOD.flower('#f4a6c0',70)}</div><div class="door" id="door"><div class="frame"></div><div class="leaf"><div class="knob"></div></div><div class="sign">ABODE</div></div><p class="disp" style="position:absolute;bottom:26px;color:#fff;font-size:24px;text-align:center;width:100%" id="doortxt">Knock knock. It's you.</p></div>
@@ -122,7 +116,7 @@ function vInspo(){return `<div class="wrap"><div class="crumbs"><a href="#home">
  <h1 style="font-size:clamp(44px,5vw,72px)">Room inspo</h1><p class="lede">Tap a room to see every piece in it, then rent the look.</p>
  <div class="ptabs">${[['ideas','Rooms'],['tips','Design tips'],['guides','Style guides']].map(([k,l])=>`<a class="chip" href="#inspo-${k}">${l}</a>`).join('')}</div>
  <div class="igrid" id="inspo-ideas">${INSPO.map(([n,t,v,h],i)=>`<button class="iroom rv" data-room="${i}" aria-label="${esc(t)}: see the ${h.length} pieces"><img src="img/x/r${n}.webp" alt="" loading="lazy"><span class="cap"><span><b>${esc(t)}</b><br><span>${v} · ${h.length} pieces</span></span><span class="arrow" aria-hidden="true">→</span></span></button>`).join('')}</div>
- <h2 id="inspo-tips" style="margin:100px 0 36px">Design tips</h2><div class="tips">${TIPS.map(tipCard).join('')}</div>
+ <h2 id="inspo-tips" style="margin:100px 0 36px">Design tips</h2><div class="flips tips3">${TIPS.map(tipCard).join('')}</div>
  <h2 id="inspo-guides" style="margin:100px 0 36px">Style guides</h2><div class="claims">${[
   ['minimal','Minimal','Warm neutrals, natural wood and one textured hero. Keep surfaces mostly clear.',['#e7dfd2','#c9a36b','#5a3825','#f5f0e6'],[149,208,108]],
   ['cutesy','Cutesy','Blush, butter and powder blue in soft, rounded shapes. Add one darker anchor.',['#f4b6c2','#f6e2a1','#c7d6ea','#ffffff'],[213,152,32]],
